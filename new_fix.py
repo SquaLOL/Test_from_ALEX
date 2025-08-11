@@ -28,4 +28,4 @@ for y in range(arr.shape[0]):
 
 
 out_img = Image.fromarray(arr)
-out_img.save("output.png")
+out_img.save("data/output.png")
