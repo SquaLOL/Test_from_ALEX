@@ -5,7 +5,7 @@ img = Image.open('data/pix.png').convert("RGB")
 arr = np.array(img)
 
 def restore_pixel(arr, x, y):
-    h, w, _ = arr.shape
+    h, w, ch = arr.shape
     neighbors = []
     for dy in [-1, 0, 1]:
         for dx in [-1, 0, 1]:
