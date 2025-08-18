@@ -13,12 +13,13 @@ def restore_pixel(arr, x, y):
                 continue
             nx, ny = x + dx, y + dy
             if 0 <= nx < w and 0 <= ny < h:
-                if not np.array_equal(arr[ny, nx], [255, 255, 255]):
-                    neighbors.append(arr[ny, nx])
+                neighbors_color = arr[ny, nx]
+                if not np.array_equal(neighbors_color, [255, 255, 255]):
+                    neighbors.append(neighbors_color)
     if neighbors:
         return np.mean(neighbors, axis=0).astype(np.uint8)
     else:
-        return arr[y, x]
+        return np.array([128, 128, 128], dtype=np.uint8)
 
 
 for y in range(arr.shape[0]):
@@ -29,3 +30,4 @@ for y in range(arr.shape[0]):
 
 out_img = Image.fromarray(arr)
 out_img.save("data/output.png")
+
